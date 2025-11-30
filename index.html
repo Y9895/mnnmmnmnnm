@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cardboard Gyro VR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    #enterVR {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 25px;
+      background: #333;
+      border: none;
+      color: white;
+      font-size: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="enterVR">ENTER VR</button>
+
+  <script>
+
+    let enabled = false;
+
+    document.getElementById("enterVR").onclick = async () => {
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        // iOS 13+
+        let permission = await DeviceOrientationEvent.requestPermission();
+        if (permission !== "granted") {
+          alert("Gyro permission denied.");
+          return;
+        }
+      }
+
+      enabled = true;
+      alert("Gyro enabled. Turn your phone to test.");
+    };
+
+    // Track gyro
+    window.addEventListener("deviceorientation", (event) => {
+      if (!enabled) return;
+
+      // X = tilt up/down  
+      // Y = rotate left/right
+      // Z = twist
+
+      console.log(
+        "alpha:", event.alpha,
+        "beta:", event.beta,
+        "gamma:", event.gamma
+      );
+    });
+
+  </script>
+
+</body>
+</html>
